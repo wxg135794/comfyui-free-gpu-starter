@@ -1,0 +1,9 @@
+autoOpen: true
+apps:
+  - name: ComfyUI
+    root: .
+    run: bash cloudstudio/bootstrap.sh
+    port: 8188
+    autoOpen: true
+    autoPreview: true
+    mainPort: true
