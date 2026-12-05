@@ -73,10 +73,10 @@ bash ~/work/comfyui-starter/aistudio/start.sh
 ```
 
 - 默认安装三款底模：NoobAI-XL V-Pred 1.0、WAI-illustrious v14.0、Hassaku XL v3.0
-- 模型默认放 `/tmp/comfy_models`（高速盘，实例重启后需重下）；要持久化：
+- 模型默认放 `~/work/models`（持久化，重启不用重下）；想省持久空间、接受重启重下：
 
 ```bash
-MODEL_STORE=~/work/models bash aistudio/setup.sh
+MODEL_STORE=/tmp/comfy_models bash aistudio/setup.sh
 ```
 
 - 若平台未直接开放 8188 访问，可在环境内自行用 cloudflared / ngrok 映射；仓库不内置任何账号凭据
@@ -103,7 +103,7 @@ V-Pred 与 Eps 区分：NoobAI-XL V-Pred 工作流需要
 | `INSTALL_NOOB` / `INSTALL_WAI` / `INSTALL_HASSAKU` | Cloud Studio `1/1/0`，AI Studio `1/1/1` | 底模开关 |
 | `HF_MIRROR` | `https://hf-mirror.com` | 模型下载源 |
 | `PIP_INDEX` | 清华源 | pip 镜像 |
-| `MODEL_STORE` | `/tmp/comfy_models`（AI Studio） | 大模型存放目录 |
+| `MODEL_STORE` | `~/work/models`（AI Studio） | 大模型存放目录（可改 `/tmp/comfy_models`） |
 
 ## 五、常见问题
 

@@ -6,18 +6,18 @@
 #   3) Hassaku XL (Illustrious) v3.0 (Eps, 勿加 --vpred)
 #
 # 用法：
-#   默认全装三款（模型存 /tmp 防拖慢飞桨下次开机）：
+#   默认全装三款（模型存持久目录 ~/work/models，重启不用重下）：
 #     bash aistudio/setup.sh
 #   按需单选或跳过某款：
 #     INSTALL_NOOB=1 INSTALL_WAI=1 INSTALL_HASSAKU=1 bash aistudio/setup.sh
-#   若想持久化模型到工作区（会增加下次开机加载时间）：
-#     MODEL_STORE=/home/aistudio/work/models bash aistudio/setup.sh
+#   想省持久空间、接受重启重下：
+#     MODEL_STORE=/tmp/comfy_models bash aistudio/setup.sh
 set -euo pipefail
 
 WORK_ROOT="${WORK_ROOT:-/home/aistudio/work}"
 COMFY_DIR="${COMFY_DIR:-$WORK_ROOT/ComfyUI}"
-# 默认把 ~19.5GB 大模型放临时高速盘 /tmp/comfy_models，避免把 /home/aistudio 撑大导致飞桨下次开机卡顿
-MODEL_STORE="${MODEL_STORE:-/tmp/comfy_models}"
+# 三款底模约 19.5GB，默认放持久目录 ~/work/models（100G 空间足够，重启不用重下）
+MODEL_STORE="${MODEL_STORE:-$WORK_ROOT/models}"
 PIP_INDEX="${PIP_INDEX:-https://pypi.tuna.tsinghua.edu.cn/simple}"
 HF_MIRROR="${HF_MIRROR:-https://hf-mirror.com}"
 
@@ -118,6 +118,8 @@ echo ""
 echo "=================================================================="
 echo "  部署完成！已就绪模型（$COMFY_DIR/models/checkpoints）："
 ls -lh "$COMFY_DIR/models/checkpoints"
+echo ""
+echo "  模型目录: $MODEL_STORE"
 echo ""
 echo "  启动 ComfyUI:  bash aistudio/start.sh"
 echo ""
